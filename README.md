@@ -2,6 +2,8 @@
 
 Création d'un site d'e-commerce sur les instruments de musique.
 
+[Aller au journal](JOURNAL.md)
+
 ## Projet instruments de musique
 
 Choix de la famille ou des sortes d'instruments :
