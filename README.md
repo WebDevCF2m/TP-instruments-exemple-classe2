@@ -4,6 +4,42 @@ Création d'un site d'e-commerce sur les instruments de musique.
 
 [Aller au journal](JOURNAL.md)
 
+## Récapitulatif
+
+
+### Accès locaux :
+
+- Site Symfony : http://localhost:8000
+- phpMyAdmin : http://localhost:8080
+- Mailpit : http://localhost:8025
+
+### Commandes disponibles
+
+### Raccoucis WSL
+
+```bash
+# Docker alias
+alias dup='docker compose up -d --build'
+alias ddo='docker compose down'
+alias uphp='docker compose exec php bash'
+```
+
+
+#### Docker
+
+```bash
+docker compose up -d --build        # construit l'image php et démarre les 5 services
+docker compose down                 # arrête et supprime les conteneurs (la base est conservée)
+docker compose down -v              # ATTENTION : supprime aussi le volume database_data (base perdue)
+docker compose ps                   # état des services
+docker compose logs -f php          # suivre les logs d'un service (nginx, database, phpmyadmin, mailer)
+docker compose exec php bash        # shell dans le conteneur php
+docker compose build php            # reconstruire seulement l'image php
+```
+
+
+Disponible à partir de l'étape 9 de `PLAN.md` : le composant `symfony/workflow` et la `state_machine` `order_process` ne sont pas encore configurés.
+
 ## Projet instruments de musique
 
 Choix de la famille ou des sortes d'instruments :

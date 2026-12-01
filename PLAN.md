@@ -44,10 +44,12 @@ Ces choix bloquent la suite du projet (modèle de données, fixtures, textes) : 
 
 **Agent :** `dev-symfony` (Sonnet)
 
-- [ ] Générer le squelette `--webapp` **dans le conteneur `php`**.
-- [ ] Configurer `.env` / `.env.local` : `DATABASE_URL` (MariaDB 11.4), `MAILER_DSN` (Mailpit).
-- [ ] Vérifier que `http://localhost:8000` affiche la page d'accueil Symfony.
-- [ ] Ne jamais committer `.env.local` ni de secrets.
+- [x] Générer le squelette `--webapp` **dans le conteneur `php`**.
+- [x] Configurer `.env` / `.env.local` : `DATABASE_URL` (MariaDB 11.4), `MAILER_DSN` (Mailpit).
+- [x] Vérifier que `http://localhost:8000` affiche la page d'accueil Symfony.
+- [x] Ne jamais committer `.env.local` ni de secrets.
+
+**Étape 2 terminée** (2026-12-01, branche `feature/04-install-symfony`) — Symfony 7.4.25 LTS ; recettes Docker de Flex désactivées (`extra.symfony.docker: false`) pour préserver `compose.yaml`. Prochaine étape : étape 3 (bundles).
 
 ## Étape 3 — Installation des bundles
 

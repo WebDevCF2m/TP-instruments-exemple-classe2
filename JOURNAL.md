@@ -47,3 +47,21 @@ branch `feature/03-devops-install-docker`
     claude
     -> où en sommes nous
     => oui, lance l'agent devops
+    ok on commit
+
+### Etape 4
+
+branch `feature/04-install-symfony`
+
+### Actions
+
+    claude
+    -> Prochaine étape : l'étape 2, le squelette Symfony 7.4 --webapp, avec l'agent dev-symfony
+    -> ajoute les liens et commandes dans le README.md
+
+Création d'un fichier de raccourci sous `wsl` (`/home/formaweb/TP-instruments-exemple-classe2`)
+
+```bash
+nano ~/.bashrc
+
+```

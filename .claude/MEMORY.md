@@ -4,12 +4,12 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 
 ## Point de reprise
 
-- **2026-12-01** — Branche `feature/03-devops-install-docker`. Étape 1 de `PLAN.md` terminée : stack Docker de dev créée et démarrée (`compose.yaml`, `docker/php/Dockerfile`, `docker/php/conf.d/dev.ini`, `docker/nginx/default.conf`) ; 5 services up, `database` et `mailer` healthy, PHP 8.5.13, Composer 2.11.3, MariaDB 11.4.14. Démarrage depuis WSL : `docker compose up -d --build` (HOST_UID/HOST_GID = 1000 par défaut). Aucun squelette Symfony (http://localhost:8000 répond 404, attendu), aucun test. Prochaine étape : étape 2 (squelette Symfony 7.4 `--webapp`, agent `dev-symfony`).
+- **2026-12-01** — Branche `feature/04-install-symfony`. Étapes 1 (stack Docker) et 2 (squelette Symfony) de `PLAN.md` terminées. Symfony 7.4.25 LTS `webapp` installé dans le conteneur `php` (PHP 8.5.13, PHPUnit 13.4.8) ; `.env` réglé sur MariaDB 11.4 et Mailpit ; page « Welcome to Symfony » sur http://localhost:8000 ; linters OK ; aucun test écrit. Recettes Docker de Flex désactivées (`extra.symfony.docker: false`). Prochaine étape : étape 3 (installation des bundles : Vich, Liip, EasyAdmin 5, Symfony UX, fixtures + Foundry).
 
 ## À faire
 
 - [x] Créer la stack Docker de dev (`compose.yaml` : `nginx`, `php` 8.5-fpm, `database` MariaDB 11.4, `phpmyadmin`, `mailer` Mailpit) — agent `devops` (2026-12-01)
-- [ ] Générer le squelette Symfony 7.4 LTS `--webapp` — agent `dev-symfony`
+- [x] Générer le squelette Symfony 7.4 LTS `--webapp` — agent `dev-symfony` (2026-12-01)
 - [ ] Installer les bundles de la stack (Vich, Liip, EasyAdmin 5, Symfony UX, fixtures + Foundry)
 - [ ] Rédiger `docs/devops/docker-setup.md` et `docs/architecture/overview.md` — agent `redacteur-docs`
 - [ ] Mettre en place la CI GitHub Actions (préproduction)
@@ -27,5 +27,7 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 ## Points ouverts
 
 - Catégorie / type d'instrument comme entité distincte de `Product` : à décider à l'étape 4.
-- Étape 2 : `DATABASE_URL` et `MAILER_DSN` sont déjà injectés par `compose.yaml` dans le conteneur `php` (ils priment sur `.env`) ; aligner `.env` / `.env.local` de Symfony en conséquence.
+- `DATABASE_URL` injecté par `compose.yaml` (prime sur `.env`) indique `serverVersion=11.4.0-MariaDB` alors que `.env` indique `11.4.14-MariaDB` : à harmoniser (sans impact fonctionnel).
+- `symfony/messenger` (webapp) en transport `doctrine://default?auto_setup=0` : à reconsidérer à l'étape 3 ou 4.
+- Outillage : depuis le Bash Windows, `$VAR` et chemins `/tmp` sont altérés dans `wsl.exe ... bash -lc` ; utiliser `MSYS_NO_PATHCONV=1` ou un script exécuté côté WSL.
 - Docker : tag `axllent/mailpit:latest` non épinglé ; phpMyAdmin connecté en root (acceptable en dev uniquement).
