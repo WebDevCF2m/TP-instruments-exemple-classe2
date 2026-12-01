@@ -63,5 +63,8 @@ Création d'un fichier de raccourci sous `wsl` (`/home/formaweb/TP-instruments-e
 
 ```bash
 nano ~/.bashrc
-
+# Docker alias
+alias dup='docker compose up -d --build'
+alias ddo='docker compose down'
+alias uphp='docker compose exec php bash'
 ```
