@@ -68,3 +68,8 @@ alias dup='docker compose up -d --build'
 alias ddo='docker compose down'
 alias uphp='docker compose exec php bash'
 ```
+
+commande `ddo`
+
+    claude
+    -> mets le travail en mémoire pour une prochaine session
