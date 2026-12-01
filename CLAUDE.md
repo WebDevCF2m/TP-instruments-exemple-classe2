@@ -11,6 +11,8 @@ L'objectif est de produire un code de qualité production (architecture propre, 
 
 **Langue** : tout en français — commentaires, messages de validation, commits, documentation, échanges. Des langues étrangères pourront être ajoutées dans un second temps au projet.
 
+**Sources de vérité** : les choix du stagiaire (famille d'instruments, public cible, langues) sont dans `README.md` et reportés dans `.claude/MEMORY.md` ; le périmètre fonctionnel et les critères d'évaluation dans `Cahier des charges — TP-WEB2026 Symfony With Claude.md` ; la feuille de route par étapes (et l'agent de chaque étape) dans `PLAN.md`.
+
 **État actuel du dépôt :** voir « Point de reprise » et « À faire » dans `.claude/MEMORY.md`. Les §2.1, §3, §4 et §5 décrivent la stack et l'architecture **cibles** (le squelette Symfony et `compose.yaml` ne sont pas encore créés) : vérifier l'existence d'un fichier avant de s'y fier et créer les éléments manquants conformément à ce document.
 
 ---
@@ -32,7 +34,9 @@ Cinq services : `nginx`, `php` (8.5-fpm), `database` (MariaDB 11.4), `phpmyadmin
 ---
 
 ## 3. Commandes Utiles (Référence Agent — Exécution via le conteneur `php`)
-Toutes les commandes CLI (Composer, Symfony Console, PHPUnit) doivent être exécutées **à l'intérieur du conteneur `php`** (`docker compose exec php ...`) :
+Toutes les commandes CLI (Composer, Symfony Console, PHPUnit) doivent être exécutées **à l'intérieur du conteneur `php`** (`docker compose exec php ...`).
+
+**Poste Windows + WSL :** le dépôt vit dans le système de fichiers Linux (`~/TP-instruments-exemple-classe2` dans la distribution `Ubuntu`, vu depuis Windows en `\\wsl.localhost\Ubuntu\...`). Si la session Claude tourne côté Windows, lancer `docker compose` depuis WSL et non depuis le chemin UNC (sinon les volumes montés sont incorrects) : `wsl.exe -d Ubuntu -- bash -lc 'cd ~/TP-instruments-exemple-classe2 && docker compose ...'`. Ne jamais placer le projet sous `/mnt/c/`.
 
 - **Démarrer la stack Docker :** `docker compose up -d --build`
 - **Accès aux interfaces de dev :**
