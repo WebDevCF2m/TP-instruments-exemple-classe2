@@ -37,3 +37,13 @@ Création du fichier `JOURNAL.md`, qui va lister notre converstation avec Claude
     => 2. Mode Manuel pour le moment
     /clear
     /context
+
+### Etape 3
+
+branch `feature/03-devops-install-docker`
+
+### Actions
+
+    claude
+    -> où en sommes nous
+    => oui, lance l'agent devops
