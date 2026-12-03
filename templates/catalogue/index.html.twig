@@ -1,0 +1,85 @@
+{% extends 'base.html.twig' %}
+
+{% set titre = categorie ? categorie.name : 'Catalogue' %}
+
+{% block title %}{{ titre }}{% endblock %}
+
+{% block body %}
+    <nav class="fil-ariane" aria-label="Fil d'Ariane">
+        <ol>
+            <li><a href="{{ path('app_home') }}">Accueil</a></li>
+            {% if categorie %}
+                <li><a href="{{ path('app_catalogue') }}">Catalogue</a></li>
+                {% if categorie.parent %}
+                    <li><a href="{{ path('app_catalogue_categorie', {slug: categorie.parent.slug}) }}">{{ categorie.parent.name }}</a></li>
+                {% endif %}
+                <li aria-current="page">{{ categorie.name }}</li>
+            {% else %}
+                <li aria-current="page">Catalogue</li>
+            {% endif %}
+        </ol>
+    </nav>
+
+    <h1>{{ titre }}</h1>
+    {% if categorie and categorie.description %}<p class="chapo">{{ categorie.description }}</p>{% endif %}
+
+    {% if categorie and categorie.children|length > 0 %}
+        <ul class="puces" aria-label="Sous-catégories">
+            {% for enfant in categorie.children %}
+                <li><a href="{{ path('app_catalogue_categorie', {slug: enfant.slug}) }}">{{ enfant.name }}</a></li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <form class="filtres" method="get" action="{{ path(app.current_route, app.current_route_parameters) }}">
+        <div>
+            <label for="filtre-etat">État</label>
+            <select id="filtre-etat" name="etat">
+                <option value="">Tous</option>
+                {% for etat in etats %}
+                    <option value="{{ etat.value }}"{{ filtre.etat == etat ? ' selected' : '' }}>{{ etat|trans }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="filtre-tri">Trier par</label>
+            <select id="filtre-tri" name="tri">
+                {% for tri in tris %}
+                    <option value="{{ tri.value }}"{{ filtre.tri == tri ? ' selected' : '' }}>{{ tri.libelle }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button class="bouton" type="submit">Appliquer</button>
+    </form>
+
+    <p class="compte" role="status">{{ page.total }} {{ page.total > 1 ? 'produits' : 'produit' }}</p>
+
+    {% if page.produits|length > 0 %}
+        <div class="grille">
+            {% for produit in page.produits %}
+                {% include '_partials/carte_produit.html.twig' %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Aucun produit ne correspond à votre sélection.</p>
+    {% endif %}
+
+    {% if page.nombreDePages > 1 %}
+        {% set parametres = app.current_route_parameters|merge(app.request.query.all) %}
+        <nav class="pagination" aria-label="Pagination">
+            {% if page.page > 1 %}
+                <a href="{{ path(app.current_route, parametres|merge({page: page.page - 1})) }}" rel="prev">Précédente</a>
+            {% endif %}
+            {% for numero in 1..page.nombreDePages %}
+                {% if numero == page.page %}
+                    <span class="pagination__courante" aria-current="page">{{ numero }}</span>
+                {% else %}
+                    <a href="{{ path(app.current_route, parametres|merge({page: numero})) }}">{{ numero }}</a>
+                {% endif %}
+            {% endfor %}
+            {% if page.page < page.nombreDePages %}
+                <a href="{{ path(app.current_route, parametres|merge({page: page.page + 1})) }}" rel="next">Suivante</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% endblock %}

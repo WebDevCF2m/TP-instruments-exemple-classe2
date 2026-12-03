@@ -1,0 +1,9 @@
+{# Image d'un produit (miniature ou grande), ou image de remplacement s'il n'en a pas. #}
+{% props produit, filtre = 'product_thumbnail', priorite = false %}
+{% set chemin = produit.imageFilename ? vich_uploader_asset(produit, 'imageFile') : null %}
+{% set taille = filtre == 'product_large' ? 1000 : 300 %}
+{% if chemin %}
+    <img src="{{ chemin|imagine_filter(filtre) }}" alt="{{ produit.name }}" width="{{ taille }}" height="{{ taille }}"{{ priorite ? '' : ' loading="lazy"' }}>
+{% else %}
+    <img class="image-remplacement" src="{{ asset('images/placeholder-instrument.svg') }}" alt="Aucune photo disponible pour {{ produit.name }}" width="{{ taille }}" height="{{ taille }}"{{ priorite ? '' : ' loading="lazy"' }}>
+{% endif %}

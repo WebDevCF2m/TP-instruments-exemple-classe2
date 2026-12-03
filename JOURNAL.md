@@ -116,3 +116,10 @@ branch `feature/07-test-datas-models`
     claude
     => Lance l'étape 5 avec l'agent testeur
 
+## Etape 8
+
+branch `feature/08-layout-base`
+
+    claude 
+    => Lance l'étape 6 avec l'agent dev-symfony
+    -> ok

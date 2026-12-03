@@ -94,9 +94,11 @@ Ces choix bloquent la suite du projet (modèle de données, fixtures, textes) : 
 
 **Agent :** `dev-symfony` (Sonnet)
 
-- [ ] Layout Twig de base (AssetMapper, zéro Node.js).
-- [ ] Liste des produits, page détail (URL avec UUID), miniatures LiipImagine.
-- [ ] Contrôleurs maigres : la logique va dans des services / repositories.
+- [x] Layout Twig de base (AssetMapper, zéro Node.js).
+- [x] Liste des produits, page détail (URL avec UUID), miniatures LiipImagine.
+- [x] Contrôleurs maigres : la logique va dans des services / repositories.
+
+**Étape 6 terminée** (2026-12-03, branche `feature/08-layout-base`) — routes `/`, `/catalogue`, `/catalogue/{slug}`, `/produit/{uuid}` ; filtre `|prix` (calcul entier) ; miniatures Liip servies sans changement nginx ; `default_locale: fr`. Risque connu : identifiants `readonly Uuid` incompatibles avec la ré-hydratation d'objets lazy (contourné par des jointures, correction durable à décider). Prochaine étape : étape 7 (authentification).
 
 ## Étape 7 — Authentification
 

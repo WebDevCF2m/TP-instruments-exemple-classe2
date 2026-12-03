@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+    <section class="heros">
+        <h1>Clarinettes &amp; Saxophones</h1>
+        <p>Instruments neufs, d'occasion et pièces de collection, ainsi que le matériel associé : becs, anches, ligatures, étuis et entretien.</p>
+        <a class="bouton" href="{{ path('app_catalogue') }}">Voir tout le catalogue</a>
+    </section>
+
+    <section aria-labelledby="titre-familles">
+        <h2 id="titre-familles">Nos familles</h2>
+        <ul class="familles">
+            {% for famille in familles %}
+                <li class="famille">
+                    <h3><a href="{{ path('app_catalogue_categorie', {slug: famille.slug}) }}">{{ famille.name }}</a></h3>
+                    {% if famille.description %}<p>{{ famille.description }}</p>{% endif %}
+                    <p class="famille__sous">
+                        {% for enfant in famille.children %}
+                            <a href="{{ path('app_catalogue_categorie', {slug: enfant.slug}) }}">{{ enfant.name }}</a>{{ not loop.last ? ' · ' : '' }}
+                        {% endfor %}
+                    </p>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    {% if collection|length > 0 %}
+        <section aria-labelledby="titre-collection">
+            <h2 id="titre-collection">Pièces de collection</h2>
+            <div class="grille">
+                {% for produit in collection %}
+                    {% include '_partials/carte_produit.html.twig' %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    <section aria-labelledby="titre-nouveautes">
+        <h2 id="titre-nouveautes">Dernières nouveautés</h2>
+        {% if nouveautes|length > 0 %}
+            <div class="grille">
+                {% for produit in nouveautes %}
+                    {% include '_partials/carte_produit.html.twig' %}
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>Le catalogue est vide pour le moment.</p>
+        {% endif %}
+    </section>
+{% endblock %}

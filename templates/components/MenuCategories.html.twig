@@ -1,0 +1,17 @@
+<ul class="menu__liste">
+    <li class="menu__item">
+        <a class="menu__lien" href="{{ path('app_catalogue') }}">Tout le catalogue</a>
+    </li>
+    {% for racine in this.racines %}
+        <li class="menu__item">
+            <a class="menu__lien" href="{{ path('app_catalogue_categorie', {slug: racine.slug}) }}">{{ racine.name }}</a>
+            {% if racine.children|length > 0 %}
+                <ul class="menu__sous-liste">
+                    {% for enfant in racine.children %}
+                        <li><a href="{{ path('app_catalogue_categorie', {slug: enfant.slug}) }}">{{ enfant.name }}</a></li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>

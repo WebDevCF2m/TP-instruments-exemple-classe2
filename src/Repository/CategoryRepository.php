@@ -34,4 +34,19 @@ class CategoryRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    /**
+     * Catégorie par slug, avec sa catégorie parente chargée dans la même requête (évite un objet « lazy »
+     * qui entrerait en conflit avec le chargement du menu : voir ProductRepository::findActiveWithCategory()).
+     */
+    public function findOneBySlugWithParent(string $slug): ?Category
+    {
+        return $this->createQueryBuilder('c')
+            ->leftJoin('c.parent', 'cp')
+            ->addSelect('cp')
+            ->where('c.slug = :slug')
+            ->setParameter('slug', $slug)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
 }

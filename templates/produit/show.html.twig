@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ produit.name }}{% endblock %}
+{% block description %}{{ produit.name }} : {{ produit.priceInCents|prix }}, {{ produit.itemCondition|trans|lower }}.{% endblock %}
+
+{% block body %}
+    {% set categorie = produit.category %}
+    <nav class="fil-ariane" aria-label="Fil d'Ariane">
+        <ol>
+            <li><a href="{{ path('app_home') }}">Accueil</a></li>
+            {% if categorie.parent %}
+                <li><a href="{{ path('app_catalogue_categorie', {slug: categorie.parent.slug}) }}">{{ categorie.parent.name }}</a></li>
+            {% endif %}
+            <li><a href="{{ path('app_catalogue_categorie', {slug: categorie.slug}) }}">{{ categorie.name }}</a></li>
+            <li aria-current="page">{{ produit.name }}</li>
+        </ol>
+    </nav>
+
+    <article class="detail">
+        <div class="detail__image">
+            <twig:ProduitImage :produit="produit" filtre="product_large" :priorite="true" />
+        </div>
+
+        <div class="detail__infos">
+            <h1>{{ produit.name }}</h1>
+
+            <dl class="caracteristiques">
+                {% if produit.brand %}
+                    <dt>Marque</dt>
+                    <dd>{{ produit.brand }}</dd>
+                {% endif %}
+                <dt>État</dt>
+                <dd><span class="badge badge--{{ produit.itemCondition.value }}">{{ produit.itemCondition|trans }}</span></dd>
+                {% if produit.manufactureYear %}
+                    <dt>Année de fabrication</dt>
+                    <dd>{{ produit.manufactureYear }}</dd>
+                {% endif %}
+                <dt>Disponibilité</dt>
+                <dd class="{{ produit.stock <= 0 ? 'carte__stock--rupture' : '' }}">{{ libelle_stock(produit) }}</dd>
+            </dl>
+
+            <p class="detail__prix">{{ produit.priceInCents|prix }}</p>
+
+            {# Emplacement du futur bouton « Ajouter au panier » (étape 8, composant Live). #}
+            {% block ajout_panier %}{% endblock %}
+
+            {% if produit.description %}
+                <h2>Description</h2>
+                <p>{{ produit.description|nl2br }}</p>
+            {% endif %}
+        </div>
+    </article>
+{% endblock %}
