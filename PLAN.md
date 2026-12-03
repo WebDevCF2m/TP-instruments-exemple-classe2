@@ -68,15 +68,17 @@ Ces choix bloquent la suite du projet (modèle de données, fixtures, textes) : 
 
 **Agents :** `architecte` (Opus) → `dev-symfony` → `migrations` → `verificateur`
 
-- [ ] Faire concevoir le schéma par `architecte` (et le documenter dans `docs/architecture/database-schema.md`).
-- [ ] Entités prévues : `User`, `Product` (et éventuellement une catégorie / un type d'instrument, à décider), `Order`, `OrderItem`.
-- [ ] Règles à respecter (CLAUDE.md §4.1) :
+- [x] Faire concevoir le schéma par `architecte` (et le documenter dans `docs/architecture/database-schema.md`).
+- [x] Entités prévues : `User`, `Product` (et éventuellement une catégorie / un type d'instrument, à décider), `Order`, `OrderItem`.
+- [x] Règles à respecter (CLAUDE.md §4.1) :
   - UUIDv7 pour `Product`, `Order`, `User` ;
   - montants en **centimes (`int`)**, jamais de `float` ;
   - `imageFilename` en `VARCHAR(255)`, jamais de BLOB ;
   - `OrderItem` = snapshot immuable (`productName`, `productImage`, `unitPriceInCents`).
-- [ ] Enum `App\Enum\OrderStatus` (BackedEnum).
-- [ ] Migrations uniquement (`make:migration` + `doctrine:migrations:migrate`), jamais de `schema:update --force`.
+- [x] Enum `App\Enum\OrderStatus` (BackedEnum).
+- [x] Migrations uniquement (`make:migration` + `doctrine:migrations:migrate`), jamais de `schema:update --force`.
+
+**Étape 4 terminée** (2026-12-03, branche `feature/06-datas-model`) — ADR 0001 accepté : `Category` hiérarchique (2 niveaux, produits sur les sous-catégories), `Product`, `User` (`app_user`), `Order` (`customer_order`), `OrderItem` (snapshot `readOnly`) ; UUIDv7 partout ; migration `Version20261203095955` ; 23 tests verts. Lier un UUID en DQL avec `UuidType::NAME` (bug corrigé dans `ProductRepository`). Droits MariaDB sur `app_test%` via `docker/mariadb/init/`. Prochaine étape : étape 5 (données de démo).
 
 ## Étape 5 — Données de démo
 

@@ -4,15 +4,15 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 
 ## Point de reprise
 
-- **2026-12-03 10:56** — Branche `feature/06-datas-model`. Étape 4, conception terminée et acceptée par le stagiaire : `docs/architecture/database-schema.md` et ADR `0001-modele-de-donnees.md` (statut « Accepté »), catégorie hiérarchique à 2 niveaux. Prochaine action : implémentation `dev-symfony` → `migrations` → `testeur` → `verificateur` (plan révisé dans la fiche `documentation-dev/2026-12-03_10-45`).
-- **2026-12-03 10:25** — Branche `feature/04-install-symfony` (dernier commit `6b12ac9` ; travail de l'étape 3 non encore commité). Étapes 0 à 3 de `PLAN.md` terminées. Symfony 7.4.25 LTS `webapp` (PHP 8.5.13, PHPUnit 13.4.8) + bundles : Vich 3.0, Liip 2.19 (filtres `product_thumbnail`, `product_large`), EasyAdmin 5.10 (pas de Dashboard), UX Twig/Live 3.8, Turbo 3.8, Workflow 7.4 (`order_process` non créé), fixtures 4.3 + Foundry 2.17 en dev (squelettes `AppFixtures`, `AppStory`). Linters OK ; aucun test écrit. Fiches `documentation-dev/` à jour jusqu'à `2026-12-03_10-25`. Prochaine étape : étape 4 (modèle de données : `architecte` → `dev-symfony` → `migrations` → `verificateur`), décider d'abord de l'entité catégorie / type d'instrument.
+- **2026-12-03 11:09** — Branche `feature/06-datas-model` (étape 4 non encore commitée). Étapes 0 à 4 de `PLAN.md` terminées. Stack : Symfony 7.4.25 LTS, PHP 8.5.13, bundles Vich 3.0, Liip 2.19, EasyAdmin 5.10 (pas de Dashboard), UX Twig/Live/Turbo 3.8, Workflow 7.4 (`order_process` non créé), fixtures 4.3 + Foundry 2.17. Modèle (ADR 0001 accepté) : `Category` hiérarchique, `Product`, `User`, `Order`, `OrderItem`, enums `OrderStatus` / `ProductCondition` ; migration `Version20261203095955` appliquée en dev et en test (`app_test`) ; 23 tests verts ; factories minimales `CategoryFactory`, `ProductFactory`. Fiches `documentation-dev/` à jour jusqu'à `2026-12-03_11-09`. Prochaine étape : étape 5 (données de démo, agent `testeur` : factories `User`/`Order`, story avec l'arborescence de l'ADR).
 
 ## À faire
 
 - [x] Créer la stack Docker de dev (`compose.yaml` : `nginx`, `php` 8.5-fpm, `database` MariaDB 11.4, `phpmyadmin`, `mailer` Mailpit) — agent `devops` (2026-12-01)
 - [x] Générer le squelette Symfony 7.4 LTS `--webapp` — agent `dev-symfony` (2026-12-01)
 - [x] Installer les bundles de la stack (Vich, Liip, EasyAdmin 5, Symfony UX, Workflow, fixtures + Foundry) — agent `dev-symfony` (2026-12-03)
-- [ ] Rédiger `docs/devops/docker-setup.md` et `docs/architecture/overview.md` — agent `redacteur-docs`
+- [x] Modèle de données (ADR 0001), migration initiale et tests — agents `architecte`, `dev-symfony`, `migrations`, `testeur`, `debogueur` (2026-12-03)
+- [ ] Rédiger `docs/devops/docker-setup.md` (inclure la commande GRANT `app_test%` pour les postes existants) et `docs/architecture/overview.md` — agent `redacteur-docs`
 - [ ] Mettre en place la CI GitHub Actions (préproduction)
 
 ## Décisions
@@ -29,8 +29,11 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 ## Points ouverts
 
 - `DATABASE_URL` injecté par `compose.yaml` (prime sur `.env`) indique `serverVersion=11.4.0-MariaDB` alors que `.env` indique `11.4.14-MariaDB` : à harmoniser (sans impact fonctionnel).
-- `symfony/messenger` (webapp) en transport `doctrine://default?auto_setup=0` : à reconsidérer à l'étape 3 ou 4.
-- Outillage : depuis le Bash Windows, `$VAR` et chemins `/tmp` sont altérés dans `wsl.exe ... bash -lc` ; utiliser `MSYS_NO_PATHCONV=1` ou un script exécuté côté WSL.
+- `symfony/messenger` (webapp) en transport `doctrine://default?auto_setup=0` : table `messenger_messages` incluse dans la migration initiale ; usage réel à décider (emails asynchrones ?) à l'étape 10.
+- Outillage : depuis le Bash Windows, `$VAR`, `$?` et chemins `/tmp` sont altérés dans `wsl.exe ... bash -lc` ; utiliser `MSYS_NO_PATHCONV=1` ou un script `.sh` exécuté côté WSL (obligatoire pour lire un code de sortie, ex. PHPUnit).
+- Doctrine : lier un UUID en DQL avec `setParameter('x', $entite->getId(), UuidType::NAME)` (ou `toBinary()` + `ArrayParameterType::BINARY` pour un `IN`) ; lier l'entité sans type compare une chaîne à `BINARY(16)` et ne trouve rien (bug corrigé dans `ProductRepository`, 2026-12-03).
+- `tests/Unit/Entity/OrderItemTest.php` appelle `setStatus()` directement pour préparer un état (toléré tant que le workflow n'existe pas) : le remplacer par une transition `order_process` à l'étape 9, et étendre le garde-fou statique à `tests/`.
+- MariaDB : droits `app_test%` accordés via `docker/mariadb/init/01-test-database.sh` (volume neuf uniquement, non testé sur poste vierge) ; poste existant : GRANT en root une fois (commande dans la fiche `documentation-dev/2026-12-03_11-09`).
 - Docker : tag `axllent/mailpit:latest` non épinglé, `php:8.5-fpm` non épinglé à une version mineure ; phpMyAdmin connecté en root (acceptable en dev uniquement).
 - **En attente du stagiaire** : `.claude/settings.local.json` n'est pas ignoré par git (proposé : l'ajouter au `.gitignore`, ne pas le commiter).
 - **En attente du stagiaire** : dans la note WSL du « Récapitulatif » de `README.md`, l'exemple de préfixe Windows contient `docker compose ps` au lieu d'un `...` générique (correction proposée).
