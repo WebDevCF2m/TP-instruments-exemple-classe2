@@ -73,3 +73,10 @@ commande `ddo`
 
     claude
     -> mets le travail en mémoire pour une prochaine session
+
+
+### Etape 5
+
+    claude
+    /resume
+    
