@@ -123,3 +123,8 @@ branch `feature/08-layout-base`
     claude 
     => Lance l'étape 6 avec l'agent dev-symfony
     -> ok
+    -> où en est l'agent ?
+    => Lance les deux corrections avec dev-symfony
+    -> Enregistre en mémoire l'état actuel pour une prochaine session
+
+commit de reprise
