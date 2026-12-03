@@ -4,13 +4,13 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 
 ## Point de reprise
 
-- **2026-12-01 16:03** — Branche `feature/04-install-symfony` (dernier commit `874929c`, travail des étapes 1-2 et du README commité par le stagiaire). Étapes 0, 1 (stack Docker) et 2 (squelette Symfony) de `PLAN.md` terminées. Symfony 7.4.25 LTS `webapp` installé dans le conteneur `php` (PHP 8.5.13, PHPUnit 13.4.8) ; `.env` réglé sur MariaDB 11.4 et Mailpit ; page « Welcome to Symfony » sur http://localhost:8000 ; linters OK ; aucun test écrit. Recettes Docker de Flex désactivées (`extra.symfony.docker: false`). `README.md` : bloc « Récapitulatif » en tête (images Docker + liens Docker Hub, URLs locales, commandes par thème). Fiches `documentation-dev/` à jour jusqu'à `2026-12-01_15-36`. Prochaine étape : étape 3 (installation des bundles : Vich, Liip, EasyAdmin 5, Symfony UX, fixtures + Foundry), après réponse du stagiaire aux « Points ouverts » marqués « en attente ».
+- **2026-12-03 10:25** — Branche `feature/04-install-symfony` (dernier commit `6b12ac9` ; travail de l'étape 3 non encore commité). Étapes 0 à 3 de `PLAN.md` terminées. Symfony 7.4.25 LTS `webapp` (PHP 8.5.13, PHPUnit 13.4.8) + bundles : Vich 3.0, Liip 2.19 (filtres `product_thumbnail`, `product_large`), EasyAdmin 5.10 (pas de Dashboard), UX Twig/Live 3.8, Turbo 3.8, Workflow 7.4 (`order_process` non créé), fixtures 4.3 + Foundry 2.17 en dev (squelettes `AppFixtures`, `AppStory`). Linters OK ; aucun test écrit. Fiches `documentation-dev/` à jour jusqu'à `2026-12-03_10-25`. Prochaine étape : étape 4 (modèle de données : `architecte` → `dev-symfony` → `migrations` → `verificateur`), décider d'abord de l'entité catégorie / type d'instrument.
 
 ## À faire
 
 - [x] Créer la stack Docker de dev (`compose.yaml` : `nginx`, `php` 8.5-fpm, `database` MariaDB 11.4, `phpmyadmin`, `mailer` Mailpit) — agent `devops` (2026-12-01)
 - [x] Générer le squelette Symfony 7.4 LTS `--webapp` — agent `dev-symfony` (2026-12-01)
-- [ ] Installer les bundles de la stack (Vich, Liip, EasyAdmin 5, Symfony UX, fixtures + Foundry)
+- [x] Installer les bundles de la stack (Vich, Liip, EasyAdmin 5, Symfony UX, Workflow, fixtures + Foundry) — agent `dev-symfony` (2026-12-03)
 - [ ] Rédiger `docs/devops/docker-setup.md` et `docs/architecture/overview.md` — agent `redacteur-docs`
 - [ ] Mettre en place la CI GitHub Actions (préproduction)
 
@@ -33,4 +33,5 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 - Docker : tag `axllent/mailpit:latest` non épinglé, `php:8.5-fpm` non épinglé à une version mineure ; phpMyAdmin connecté en root (acceptable en dev uniquement).
 - **En attente du stagiaire** : `.claude/settings.local.json` n'est pas ignoré par git (proposé : l'ajouter au `.gitignore`, ne pas le commiter).
 - **En attente du stagiaire** : dans la note WSL du « Récapitulatif » de `README.md`, l'exemple de préfixe Windows contient `docker compose ps` au lieu d'un `...` générique (correction proposée).
+- Symfony Flex retire `declare(strict_types=1);` de `config/bundles.php` et `importmap.php` à chaque recette : le rétablir après chaque `composer require`. Les recettes contrib (Vich, Liip) ne s'appliquent pas automatiquement : configuration à faire à la main.
 - `JOURNAL.md` est tenu par le stagiaire : Claude ne le modifie jamais.

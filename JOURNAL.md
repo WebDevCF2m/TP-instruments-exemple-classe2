@@ -53,6 +53,8 @@ branch `feature/03-devops-install-docker`
 
 branch `feature/04-install-symfony`
 
+Plan étape 2
+
 ### Actions
 
     claude
@@ -77,6 +79,15 @@ commande `ddo`
 
 ### Etape 5
 
+Plan étape 3
+
     claude
     /resume
+    /diff
+    -> Lance l'étape 3 du plan
     
+### Etape 6
+
+Plan étape 4
+
+
