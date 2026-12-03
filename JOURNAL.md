@@ -109,3 +109,10 @@ Plan étape 4
 
     -> ok
 
+## Etape 7
+
+branch `feature/07-test-datas-models`
+
+    claude
+    => Lance l'étape 5 avec l'agent testeur
+

@@ -84,9 +84,11 @@ Ces choix bloquent la suite du projet (modèle de données, fixtures, textes) : 
 
 **Agent :** `testeur` (Sonnet) — propriétaire des factories / stories Foundry
 
-- [ ] Factories Foundry pour chaque entité, avec des données réalistes pour la famille d'instruments choisie.
-- [ ] Story de démo + `doctrine:fixtures:load -n`.
-- [ ] Quelques images de démo dans `public/uploads/products/`.
+- [x] Factories Foundry pour chaque entité, avec des données réalistes pour la famille d'instruments choisie.
+- [x] Story de démo + `doctrine:fixtures:load -n`.
+- [x] Quelques images de démo dans `public/uploads/products/`.
+
+**Étape 5 terminée** (2026-12-03, branche `feature/07-test-datas-models`) — story Foundry : 3 familles, 12 sous-catégories, 49 produits, 6 utilisateurs (`admin@example.com` / `client@example.com`, mot de passe de dev `password`), 6 paniers (`cart` uniquement) ; images de substitution générées par GD (`fixtures/images/`, copiées au chargement) ; purgeur sans contrainte de clé étrangère (dev/test). Prochaine étape : étape 6 (catalogue).
 
 ## Étape 6 — Catalogue (front public)
 

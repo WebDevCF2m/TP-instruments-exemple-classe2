@@ -4,7 +4,8 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 
 ## Point de reprise
 
-- **2026-12-03 11:09** — Branche `feature/06-datas-model` (étape 4 non encore commitée). Étapes 0 à 4 de `PLAN.md` terminées. Stack : Symfony 7.4.25 LTS, PHP 8.5.13, bundles Vich 3.0, Liip 2.19, EasyAdmin 5.10 (pas de Dashboard), UX Twig/Live/Turbo 3.8, Workflow 7.4 (`order_process` non créé), fixtures 4.3 + Foundry 2.17. Modèle (ADR 0001 accepté) : `Category` hiérarchique, `Product`, `User`, `Order`, `OrderItem`, enums `OrderStatus` / `ProductCondition` ; migration `Version20261203095955` appliquée en dev et en test (`app_test`) ; 23 tests verts ; factories minimales `CategoryFactory`, `ProductFactory`. Fiches `documentation-dev/` à jour jusqu'à `2026-12-03_11-09`. Prochaine étape : étape 5 (données de démo, agent `testeur` : factories `User`/`Order`, story avec l'arborescence de l'ADR).
+- **2026-12-03 11:24** — Branche `feature/07-test-datas-models` (étape 5 non encore commitée). Étapes 0 à 5 de `PLAN.md` terminées. Données de démo : `doctrine:fixtures:load -n` charge `AppStory` (3 familles, 12 sous-catégories, 49 produits, 6 utilisateurs dont `admin@example.com` / `client@example.com`, mot de passe de dev `password`, 6 paniers `cart`) ; images de substitution dans `fixtures/images/` ; 30 tests verts. Fiches `documentation-dev/` à jour jusqu'à `2026-12-03_11-24`. Prochaine étape : étape 6 (catalogue, front public, agent `dev-symfony`).
+- **2026-12-03 11:09** — Branche `feature/06-datas-model`. Étapes 0 à 4 de `PLAN.md` terminées. Stack : Symfony 7.4.25 LTS, PHP 8.5.13, bundles Vich 3.0, Liip 2.19, EasyAdmin 5.10 (pas de Dashboard), UX Twig/Live/Turbo 3.8, Workflow 7.4 (`order_process` non créé), fixtures 4.3 + Foundry 2.17. Modèle (ADR 0001 accepté) : `Category` hiérarchique, `Product`, `User`, `Order`, `OrderItem`, enums `OrderStatus` / `ProductCondition` ; migration `Version20261203095955` appliquée en dev et en test (`app_test`) ; 23 tests verts ; factories minimales `CategoryFactory`, `ProductFactory`. Fiches `documentation-dev/` à jour jusqu'à `2026-12-03_11-09`. Prochaine étape : étape 5 (données de démo, agent `testeur` : factories `User`/`Order`, story avec l'arborescence de l'ADR).
 
 ## À faire
 
@@ -12,6 +13,7 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 - [x] Générer le squelette Symfony 7.4 LTS `--webapp` — agent `dev-symfony` (2026-12-01)
 - [x] Installer les bundles de la stack (Vich, Liip, EasyAdmin 5, Symfony UX, Workflow, fixtures + Foundry) — agent `dev-symfony` (2026-12-03)
 - [x] Modèle de données (ADR 0001), migration initiale et tests — agents `architecte`, `dev-symfony`, `migrations`, `testeur`, `debogueur` (2026-12-03)
+- [x] Données de démo (factories, story Foundry, images de substitution) — agent `testeur` (2026-12-03)
 - [ ] Rédiger `docs/devops/docker-setup.md` (inclure la commande GRANT `app_test%` pour les postes existants) et `docs/architecture/overview.md` — agent `redacteur-docs`
 - [ ] Mettre en place la CI GitHub Actions (préproduction)
 
@@ -38,4 +40,6 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 - **En attente du stagiaire** : `.claude/settings.local.json` n'est pas ignoré par git (proposé : l'ajouter au `.gitignore`, ne pas le commiter).
 - **En attente du stagiaire** : dans la note WSL du « Récapitulatif » de `README.md`, l'exemple de préfixe Windows contient `docker compose ps` au lieu d'un `...` générique (correction proposée).
 - Symfony Flex retire `declare(strict_types=1);` de `config/bundles.php` et `importmap.php` à chaque recette : le rétablir après chaque `composer require`. Les recettes contrib (Vich, Liip) ne s'appliquent pas automatiquement : configuration à faire à la main.
+- Fixtures : la purge par défaut échoue sur la FK auto-référencée `category.parent_id` (RESTRICT) ; `App\DataFixtures\PurgerSansContrainte` (`FOREIGN_KEY_CHECKS` à 0, spécifique MySQL/MariaDB) la remplace, déclaré dans `config/services.yaml` sous `when@dev` / `when@test` uniquement (le bundle de fixtures n'existe pas en prod).
+- Slugs produit non uniques (cosmétiques) : les URL produit doivent utiliser l'UUID (étape 6). Le panier de démo de `client@example.com` retrouve ses produits par préfixe de nom dans `AppStory` : garder la cohérence si le catalogue de démo change.
 - `JOURNAL.md` est tenu par le stagiaire : Claude ne le modifie jamais.

@@ -21,3 +21,17 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+# Purge des fixtures sans contrainte de clé étrangère (catégories auto-référencées, ON DELETE RESTRICT).
+# Remplace la fabrique par défaut du bundle (même alias « default »).
+# Limité à dev et test : le bundle de fixtures n'est pas installé en production (--no-dev).
+when@dev: &purgeur_fixtures
+    services:
+        doctrine.fixtures.purger.orm_purger_factory:
+            class: App\DataFixtures\PurgerSansContrainte
+            autowire: true
+            autoconfigure: true
+            tags:
+                - { name: doctrine.fixtures.purger_factory, alias: default }
+
+when@test: *purgeur_fixtures
