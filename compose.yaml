@@ -42,6 +42,8 @@ services:
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_dev_password}
     volumes:
       - database_data:/var/lib/mysql
+      # Droits sur les bases de test (exécuté seulement sur un volume neuf)
+      - ./docker/mariadb/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 5s

@@ -81,13 +81,31 @@ commande `ddo`
 
 Plan étape 3
 
+Branch : feature/05-install-plugin
+
     claude
     /resume
     /diff
     -> Lance l'étape 3 du plan
+    => ok
     
 ### Etape 6
 
+feature/05-install-plugin
+
 Plan étape 4
 
+    Review your answers
+```bash
+ │ ● Étape 4, modèle de données : comment représenter la catégorie des produits (clarinettes, saxophones, becs, anches…) ?
+   → Entité hiérarchique
+ ● Quels états proposer pour un produit (champ itemCondition) ?
+   → new, used, vintage (Recommandé)
+ │ ● Remplacer ou supprimer l'image d'un produit doit-il effacer l'ancien fichier ? (Si oui, les commandes passées peuvent perdre leur image.)
+   → Ne pas effacer (Recommandé)
+ │ ● Acceptez-vous le reste des recommandations : commande réservée aux clients connectés, adresse saisie à la commande et figée dedans, prix TTC sans frais de port ni TVA détaillée, UUIDv7 pour toutes les entités ?
+   → Oui, tout accepter (Recommandé)
+```
+
+    -> ok
 

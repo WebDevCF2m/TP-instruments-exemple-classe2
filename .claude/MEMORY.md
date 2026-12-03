@@ -4,6 +4,7 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 
 ## Point de reprise
 
+- **2026-12-03 10:56** — Branche `feature/06-datas-model`. Étape 4, conception terminée et acceptée par le stagiaire : `docs/architecture/database-schema.md` et ADR `0001-modele-de-donnees.md` (statut « Accepté »), catégorie hiérarchique à 2 niveaux. Prochaine action : implémentation `dev-symfony` → `migrations` → `testeur` → `verificateur` (plan révisé dans la fiche `documentation-dev/2026-12-03_10-45`).
 - **2026-12-03 10:25** — Branche `feature/04-install-symfony` (dernier commit `6b12ac9` ; travail de l'étape 3 non encore commité). Étapes 0 à 3 de `PLAN.md` terminées. Symfony 7.4.25 LTS `webapp` (PHP 8.5.13, PHPUnit 13.4.8) + bundles : Vich 3.0, Liip 2.19 (filtres `product_thumbnail`, `product_large`), EasyAdmin 5.10 (pas de Dashboard), UX Twig/Live 3.8, Turbo 3.8, Workflow 7.4 (`order_process` non créé), fixtures 4.3 + Foundry 2.17 en dev (squelettes `AppFixtures`, `AppStory`). Linters OK ; aucun test écrit. Fiches `documentation-dev/` à jour jusqu'à `2026-12-03_10-25`. Prochaine étape : étape 4 (modèle de données : `architecte` → `dev-symfony` → `migrations` → `verificateur`), décider d'abord de l'entité catégorie / type d'instrument.
 
 ## À faire
@@ -23,10 +24,10 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 - Famille d'instruments : **Clarinettes et Saxophones** (instruments et matériel associé) (README, 2026-12-01).
 - Public cible : passionnés de musique et collectionneurs d'instruments rares (README, 2026-12-01).
 - Langues de la future traduction : anglais, néerlandais (README, 2026-12-01).
+- **Acceptée par le stagiaire** — Modèle de données (ADR 0001, `docs/architecture/database-schema.md`) : entités `Category` (hiérarchique auto-référencée, 2 niveaux max, `parent` `RESTRICT`, slug unique global, produits sur les feuilles uniquement), `Product` (états `new`/`used`/`vintage`), `User` (table `app_user`), `Order` (table `customer_order`, référence `CS-AAAAMMJJ-XXXXXX`, adresse embarquée `ShippingAddress`), `OrderItem` (`readOnly`, snapshot) ; UUIDv7 partout (`BINARY(16)`) ; enums `OrderStatus` / `ProductCondition` en `VARCHAR(20)` ; montants `INT UNSIGNED` en centimes TTC ; marking store `method` sur `status` avec `setStatus()` `@internal` ; Vich `delete_on_update`/`delete_on_remove` à `false` (2026-12-03).
 
 ## Points ouverts
 
-- Catégorie / type d'instrument comme entité distincte de `Product` : à décider à l'étape 4.
 - `DATABASE_URL` injecté par `compose.yaml` (prime sur `.env`) indique `serverVersion=11.4.0-MariaDB` alors que `.env` indique `11.4.14-MariaDB` : à harmoniser (sans impact fonctionnel).
 - `symfony/messenger` (webapp) en transport `doctrine://default?auto_setup=0` : à reconsidérer à l'étape 3 ou 4.
 - Outillage : depuis le Bash Windows, `$VAR` et chemins `/tmp` sont altérés dans `wsl.exe ... bash -lc` ; utiliser `MSYS_NO_PATHCONV=1` ou un script exécuté côté WSL.
